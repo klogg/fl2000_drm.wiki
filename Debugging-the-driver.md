@@ -1,5 +1,3 @@
-# Debugging the driver
-
 ## Prerequisites
  * [QEMU 2.12.0](https://www.qemu.org/download/)
  * [Virtme 0.0.3](https://github.com/amluto/virtme) also see nice [article](https://www.collabora.com/news-and-blog/blog/2018/09/18/virtme-the-kernel-developers-best-friend/) from Collabora
