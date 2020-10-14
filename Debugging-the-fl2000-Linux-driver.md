@@ -3,7 +3,7 @@
  * [Virtme 0.0.3](https://github.com/amluto/virtme) also see nice [article](https://www.collabora.com/news-and-blog/blog/2018/09/18/virtme-the-kernel-developers-best-friend/) from Collabora
  * [Lua 5.2.4](https://www.lua.org/download.html)
 
-All above is tested on Ubuntu 20.04 with Linux kernel 5.4.x
+All above is deployed on Ubuntu 20.04 with Linux kernel 5.4.x
 
 ## Running in a test environment
 Debugging and development of kernel module may be an issue - crashes or resource leakage in kernelspace sometimes can be irreversible. To simplify host debugging I use qemu with virtme helper tools and couple of custom scripts:
