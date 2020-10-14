@@ -1,5 +1,7 @@
 ## Analysis of the Wireshark-captured stream of working Windows driver
 
+Windows 10 compatible driver can be obtained here: https://support.frescologic.com/portal/en/kb/articles/usb-3-0-v
+
 Following flow is captured with Wireshark on Windows host with stock Windows driver from FrescoLogic:
 1. USB-HDMI dongle with FL2000 and IT66121 connected to PC
 2. HDMI display with 800x480 resolution connected
