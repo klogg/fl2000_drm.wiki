@@ -1,4 +1,4 @@
-## Analysis of Wireshark-captured stream of working Windows driver
+## Analysis of the Wireshark-captured stream of working Windows driver
 
 Following flow is captured with Wireshark on Windows host with stock Windows driver from FrescoLogic:
 1. USB-HDMI dongle with FL2000 and IT66121 connected to PC
