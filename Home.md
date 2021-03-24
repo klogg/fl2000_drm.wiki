@@ -78,10 +78,7 @@ Not shared here due to NDAs, Copyrights, etc.
  * For registration of sibling I2C devices of IT66121 (CEC, ...) i2c\_new\_dummy() function may be used
 
 ## TODO
- * Review, test and cleanup init/cleanup procedures to ensure no leaks or races or other issues
- * Debug and fix deinitialization (shutdown / remove)
- * Move all (or as much as possible) resources to device resources (dev/devres functions) and simplify release
- * Replace bus detection & components linking with configuration (modprobe / udev)
+ * Debug and fix device removal
  * Allow driver to be builtin to kernel
  * Implement unit testing with latest kernel & DRM unit testing tools, target coverage shall be 100%
  * Switch to isochronous transfers
