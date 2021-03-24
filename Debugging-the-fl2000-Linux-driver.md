@@ -25,26 +25,6 @@ Examples above were tested with ASMedia Technology Inc. ASM1142 USB 3.1 Host Con
 ## Register & I2C programming
 Sequnce of register configuration and writing is not documented well for either FL2000 or IT66121. In both cases code implementations are rather basic and it is very hard to simply copy-paste them into "clean" implementation. This is also true for DDC I2C communication for EDID processing or IT66121 modes configuration or frames streaming. On the other hand, Windows driver for FL2000DRM based dongle is fully available and seem to be working properly: connected display resolution recognized, Windows desktop can be seen, no artifacts present, etc. This is true for VGA and HDMI dongle versions, which means that programming for both FL2000 and IT66121 can be studied. This makes possible implementation of HW related stuff via reverse-engineering: dump USB bus interactions, parse them with Wireshark or similar tool, formalize logic and implement it.
 
-Since there is lots of unknowns, it could be beneficial to create a flexible system that would allow userspace register programming without the need to rebuild the driver and restart the VM; when programming model and flow is clarified, implementation can be moved from userspace to the driver modules. With this approach, first implementation is done in userspace using simple Lua script and driver-exposed custom debugfs entries for accessing registers and I2C and interrupts status values ringbuffer, as well as sending frame buffer stream.
-
-**Register programming** `/sys/kernel/debug/fl2000_regs`
-- `reg_address`: specify register address to work with
-- `reg_data`: read causes read from register, write causes write to register
-
-**I2C access** `/sys/kernel/debug/fl2000_i2c`
-- `i2c_address`: i2c device address to operate with
-- `i2c_offset`: specify device register address to work with
-- `i2c_value`: read causes i2c read, write causes i2c write
-
-**Interrupt handling** `/sys/kernel/debug/fl2000_interrupt`
-- `intr_status`: array of values of interrupt statuses since last reading
-
-Following functions are already implemented in the driver code:
-* interrupts status register processing
-* automatic IT66121 client detection on I2C bus
-
-*TODO* Add buffer for sending arbitrary frame without using DRM
-
 ## USB bus debug
 Capture 10000 packets and store in temp folderof virtual machine
 ```bash
